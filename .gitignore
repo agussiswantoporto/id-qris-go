@@ -1,0 +1,22 @@
+# build, test, dan coverage
+*.test
+*.out
+coverage.html
+/bin/
+
+# dependency JS buat pembuat fixture (testdata/gen)
+node_modules/
+package-lock.json
+
+# rahasia
+.env
+.env.*
+
+# editor dan OS
+.DS_Store
+.idea/
+.vscode/
+
+# alat bantu lokal
+.agents/
+.worktrees/
