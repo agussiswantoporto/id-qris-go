@@ -16,6 +16,7 @@ Panduan per topik. Daftar lengkap tipe dan fungsi ada di [pkg.go.dev](https://pk
 - [Daftar tag](#daftar-tag)
 - [Membuat gambar QR](#membuat-gambar-qr)
 - [Penanganan error](#penanganan-error)
+- [Referensi](#referensi)
 - [Tanya jawab](#tanya-jawab)
 
 ## Install
@@ -207,6 +208,10 @@ Tidak ada fungsi yang `panic`. Semua mengembalikan `error` dengan pesan Bahasa I
 _, err := idqris.GenerateQris(idqris.GenerateOptions{ /* ... */ Amount: "1.000" })
 // Nominal kelihatannya pakai titik sebagai pemisah ribuan: "1.000". Tulis tanpa pemisah, misalnya "1000"
 ```
+
+## Referensi
+
+Sumber ilmu dan data yang dipakai ada di [referensi](referensi.md).
 
 ## Tanya jawab
 

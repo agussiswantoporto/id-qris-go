@@ -2,6 +2,10 @@
 Semua perubahan penting pada proyek ini didokumentasikan di file ini.
 Format mengikuti [Keep a Changelog](https://keepachangelog.com/id/1.1.0/)
 dan proyek ini menganut [Semantic Versioning](https://semver.org/lang/id/).
+## [1.0.1] - 2026-12-19
+### Ditambahkan
+- `docs/referensi.md` dan bagian Referensi di README: sumber ilmu, data, dan standar yang dipakai, termasuk tabel
+  sumber logo dan golongan tarif (kalau relevan).
 ## [1.0.0] - 2026-12-19
 ### Ditambahkan
 - Rilis pertama:

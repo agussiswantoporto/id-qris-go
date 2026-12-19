@@ -59,8 +59,16 @@ Semua fungsi mengembalikan `error` (bukan panic) dengan pesan Bahasa Indonesia.
 | --- | --- |
 | [Referensi API di pkg.go.dev](https://pkg.go.dev/github.com/agussiswantoporto/id-qris-go) | Semua tipe, fungsi, opsi, dan contoh yang bisa dijalankan |
 | [Panduan](docs/panduan.md) | Cara pakai lengkap per topik, dengan contoh |
+| [Referensi dan sumber data](docs/referensi.md) | Dari mana data, standar, dan aturannya berasal |
 | [Pengembangan](docs/pengembangan.md) | Struktur proyek, cara menjalankan test, fixture, dan alur rilis |
 | [CHANGELOG](https://github.com/agussiswantoporto/id-qris-go/blob/main/CHANGELOG.md) | Riwayat perubahan |
+
+## Referensi
+
+Sumber ilmu dan data yang dipakai. Rincian tambahan (mis. tabel logo dan golongan tarif) ada di [docs/referensi.md](docs/referensi.md).
+
+- [EMV QR Code Specification for Payment Systems (Merchant-Presented Mode)](https://www.emvco.com/emv-technologies/qr-codes/): spesifikasi dasar format TLV dan tag.
+- [QRIS di Bank Indonesia](https://www.bi.go.id/id/fungsi-utama/sistem-pembayaran/qris/default.aspx): standar QRIS nasional.
 
 ## Kompatibilitas
 

@@ -39,5 +39,6 @@
 // # Dokumentasi lain
 //
 // Panduan per topik ada di folder docs/ (https://github.com/agussiswantoporto/id-qris-go/tree/main/docs):
-// panduan.md (cara pakai lengkap) dan pengembangan.md (struktur proyek dan alur rilis).
+// panduan.md (cara pakai lengkap), referensi.md (sumber data dan rujukan), dan pengembangan.md (struktur
+// proyek dan alur rilis).
 package idqris
