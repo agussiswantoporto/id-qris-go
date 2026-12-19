@@ -16,6 +16,7 @@ Panduan per topik. Daftar lengkap tipe dan fungsi ada di [pkg.go.dev](https://pk
 - [Daftar tag](#daftar-tag)
 - [Membuat gambar QR](#membuat-gambar-qr)
 - [Penanganan error](#penanganan-error)
+- [Tanya jawab](#tanya-jawab)
 
 ## Install
 
@@ -200,9 +201,23 @@ Kalau Anda memakai [`fakturin-go`](https://github.com/agussiswantoporto/fakturin
 
 ## Penanganan error
 
-Tidak ada fungsi yang `panic`. Semua mengembalikan `error` dengan pesan Bahasa Indonesia yang sama dengan versi npm:
+Tidak ada fungsi yang `panic`. Semua mengembalikan `error` dengan pesan Bahasa Indonesia:
 
 ```go
 _, err := idqris.GenerateQris(idqris.GenerateOptions{ /* ... */ Amount: "1.000" })
 // Nominal kelihatannya pakai titik sebagai pemisah ribuan: "1.000". Tulis tanpa pemisah, misalnya "1000"
 ```
+
+## Tanya jawab
+
+**Apakah paket ini membuat gambar QR?**
+Tidak. Paket ini membuat dan memvalidasi **string** payload. Gambar QR dibuat pakai pustaka QR pilihan Anda.
+
+**Bedanya mode ketat dan longgar?**
+Mode ketat menolak semua pelanggaran. Mode longgar (`WithLoose`) menurunkan pelanggaran ringan (nama atau kota merchant terlalu panjang, template merchant rusak, data tambahan rusak) jadi peringatan di `Qris.Warnings`. CRC salah dan tag wajib yang hilang tetap error.
+
+**Kenapa nominal `"1.000"` ditolak?**
+Titik di sini dibaca sebagai desimal, sedangkan `1.000` kelihatan seperti pemisah ribuan. Tulis `"1000"` atau `"1000.00"`.
+
+**Apakah CRC dihitung ulang saat mengubah QRIS?**
+Ya. Semua fungsi yang mengubah payload (`JadikanDinamis`, `UbahNominal`, `UbahMerchant`, dan seterusnya) menghitung CRC16 baru.

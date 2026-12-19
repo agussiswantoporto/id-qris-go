@@ -25,7 +25,7 @@ func toRecord(fields []Field) map[string]string {
 
 // ParseQris membaca dan memvalidasi payload QRIS (EMV QR Code Merchant-Presented): format TLV, CRC16, dan
 // tag wajib. Mode ketat (bawaan) menolak pelanggaran. Mode loose (WithLoose) menurunkan pelanggaran ringan jadi
-// peringatan di Qris.Warnings. Error berisi pesan Bahasa Indonesia yang sama dengan versi npm.
+// peringatan di Qris.Warnings. Error berisi pesan Bahasa Indonesia.
 func ParseQris(payload string, opts ...ParseOption) (*Qris, error) {
 	var cfg parseConfig
 	for _, o := range opts {

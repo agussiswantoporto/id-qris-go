@@ -1,9 +1,6 @@
 // Package idqris mem-parse, memvalidasi (CRC16), dan membuat string QRIS (EMV QR Code Merchant-Presented)
 // statis maupun dinamis, plus konversi statis ke dinamis. Tanpa dependency di luar pustaka standar Go.
 //
-// Ini adalah port Go dari paket npm id-qris (https://www.npmjs.com/package/id-qris) dengan perilaku yang
-// sama. Hasilnya diuji terhadap ribuan kasus dari paket npm aslinya, termasuk pesan error.
-//
 // Paket ini menghasilkan string QRIS. Gambar QR-nya dibuat pakai pustaka QR pilihan Anda.
 //
 // # Langsung gas
@@ -37,10 +34,10 @@
 //
 // # Error
 //
-// Tidak ada fungsi yang panic. Semua mengembalikan error dengan pesan Bahasa Indonesia yang sama dengan versi npm.
+// Tidak ada fungsi yang panic. Semua mengembalikan error dengan pesan Bahasa Indonesia.
 //
 // # Dokumentasi lain
 //
 // Panduan per topik ada di folder docs/ (https://github.com/agussiswantoporto/id-qris-go/tree/main/docs):
-// panduan.md dan migrasi-dari-npm.md.
+// panduan.md (cara pakai lengkap) dan pengembangan.md (struktur proyek dan alur rilis).
 package idqris

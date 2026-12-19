@@ -56,7 +56,7 @@ func (a *Additional) ptr(name string) *string {
 	return nil
 }
 
-// jsLen menghitung panjang string seperti String#length di JavaScript (satuan UTF-16).
+// jsLen menghitung panjang string dalam satuan UTF-16 (code unit), supaya batas panjang field QRIS konsisten untuk karakter non-ASCII.
 func jsLen(s string) int { return len(utf16.Encode([]rune(s))) }
 
 func readTlv(text string) ([]Field, error) {
@@ -178,7 +178,7 @@ func assertText(label, value string, max int) (string, error) {
 	return value, nil
 }
 
-// numberText mengubah angka atau string jadi teks seperti String(x) di JavaScript. isString true kalau aslinya string.
+// numberText mengubah angka atau string jadi teks desimal. isString true kalau aslinya string.
 func numberText(input any, label string, kind string) (string, bool, error) {
 	switch v := input.(type) {
 	case string:

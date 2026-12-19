@@ -9,7 +9,7 @@ import (
 var mccOnly = regexp.MustCompile(`^\d{4}$`)
 
 // GenerateQris membuat payload QRIS statis atau dinamis lengkap dengan CRC16.
-// Error kalau opsi nggak valid (pesan Bahasa Indonesia sama dengan versi npm).
+// Error kalau opsi nggak valid (pesan Bahasa Indonesia).
 func GenerateQris(o GenerateOptions) (string, error) {
 	var amount string
 	hasAmount := o.Amount != nil

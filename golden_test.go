@@ -8,8 +8,8 @@ import (
 	"testing"
 )
 
-// golden.json dibuat dari paket npm id-qris (testdata/gen/golden.mjs). Versi Go harus memberi hasil yang sama persis,
-// termasuk pesan error.
+// golden.json dibuat oleh testdata/gen/golden.mjs (lihat docs/pengembangan.md). Hasil fungsi harus sama persis
+// dengan fixture, termasuk pesan error.
 
 type goldenCase struct {
 	Fn   string            `json:"fn"`
@@ -94,7 +94,7 @@ func fieldsToAny(fs []Field) []any {
 	return out
 }
 
-// toMap meniru bentuk objek hasil parseQris di versi npm (field opsional hanya ada kalau terisi).
+// toMap membentuk peta hasil buat dibandingkan dengan fixture (field opsional hanya ada kalau terisi).
 func toMap(q *Qris) map[string]any {
 	m := map[string]any{
 		"valid": true, "type": string(q.Type), "merchantName": q.MerchantName, "merchantCity": q.MerchantCity,

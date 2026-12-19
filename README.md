@@ -7,7 +7,7 @@
 ![license](https://img.shields.io/github/license/agussiswantoporto/id-qris-go.svg)
 [![Saweria](https://img.shields.io/badge/Saweria-Traktir_Kopi-FAA307?style=flat)](https://saweria.co/agussiswantome)
 
-Port Go dari paket npm [`id-qris`](https://www.npmjs.com/package/id-qris) dengan perilaku yang sama. Hasilnya diuji terhadap 1320 kasus dari paket npm aslinya (`golden_test.go`), termasuk pesan error.
+Diuji dengan 1320 kasus uji (`golden_test.go`), termasuk pesan error.
 
 ```bash
 go get github.com/agussiswantoporto/id-qris-go
@@ -49,7 +49,7 @@ q, err := idqris.ParseQris(dynamic) // q.Type == idqris.Dynamic, q.Amount == "25
 | `UbahMerchant(payload, UpdateMerchantOptions)` | Ganti nama, kota, atau kode pos merchant |
 | `Crc16(text)` | CRC16-CCITT 4 digit heksa |
 
-Semua fungsi mengembalikan `error` (bukan panic) dengan pesan Bahasa Indonesia yang sama dengan versi npm.
+Semua fungsi mengembalikan `error` (bukan panic) dengan pesan Bahasa Indonesia.
 
 > Library ini menghasilkan **string** QRIS. Gambar QR-nya dibuat pakai pustaka QR pilihan Anda. Hasilnya bisa dipakai di [`fakturin-go`](https://github.com/agussiswantoporto/fakturin-go) lewat `PaymentQr`.
 
@@ -59,8 +59,14 @@ Semua fungsi mengembalikan `error` (bukan panic) dengan pesan Bahasa Indonesia y
 | --- | --- |
 | [Referensi API di pkg.go.dev](https://pkg.go.dev/github.com/agussiswantoporto/id-qris-go) | Semua tipe, fungsi, opsi, dan contoh yang bisa dijalankan |
 | [Panduan](docs/panduan.md) | Cara pakai lengkap per topik, dengan contoh |
-| [Migrasi dari versi npm](docs/migrasi-dari-npm.md) | Perbedaan API dengan paket npm `id-qris` |
+| [Pengembangan](docs/pengembangan.md) | Struktur proyek, cara menjalankan test, fixture, dan alur rilis |
 | [CHANGELOG](https://github.com/agussiswantoporto/id-qris-go/blob/main/CHANGELOG.md) | Riwayat perubahan |
+
+## Kompatibilitas
+
+- **Go** 1.21 atau lebih baru.
+- **Platform** Linux, macOS, dan Windows (tanpa cgo).
+- **Dependency** hanya pustaka standar Go.
 
 ## Buat ngoprek
 
@@ -71,7 +77,7 @@ go vet ./...
 go test ./...
 ```
 
-Fixture `testdata/golden.json` dibuat dari paket npm aslinya: `cd testdata/gen && npm i && node golden.mjs`.
+Struktur proyek, fixture uji, dan alur rilis ada di [docs/pengembangan.md](docs/pengembangan.md).
 
 ## Mau nyumbang?
 

@@ -140,7 +140,7 @@ type ToDynamicOptions struct {
 type UpdateAmountOptions struct {
 	Amount any
 	Fee    *Fee
-	// RemoveFee menghapus biaya layanan (setara fee: null di versi npm).
+	// RemoveFee menghapus biaya layanan.
 	RemoveFee bool
 }
 
@@ -159,7 +159,7 @@ type UpdateMerchantOptions struct {
 	MerchantName *string
 	MerchantCity *string
 	PostalCode   *string
-	// RemovePostalCode menghapus kode pos (setara postalCode: null di versi npm).
+	// RemovePostalCode menghapus kode pos.
 	RemovePostalCode bool
 }
 
@@ -180,8 +180,7 @@ func WithLoose() ParseOption { return func(c *parseConfig) { c.loose = true } }
 // WithStrict memakai mode ketat (bawaan).
 func WithStrict() ParseOption { return func(c *parseConfig) { c.loose = false } }
 
-// WithMode memilih mode lewat teks: "strict" atau "loose". Selain itu ParseQris mengembalikan error
-// (sama seperti opsi mode di versi npm).
+// WithMode memilih mode lewat teks: "strict" atau "loose". Selain itu ParseQris mengembalikan error.
 func WithMode(mode string) ParseOption {
 	return func(c *parseConfig) {
 		switch mode {
